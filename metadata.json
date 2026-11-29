@@ -1,0 +1,6 @@
+{
+  "name": "FluidMotionTV AME",
+  "description": "Autonomous Media Engine - Q1 2027 Pipeline Control Plane",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
