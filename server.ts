@@ -32,7 +32,7 @@ interface Asset {
     key?: string;
     stem_type?: string;
     tuning?: string;
-  };
+  } | null;
   tags: string[];
   rights_status: 'SOVEREIGN_OWNED' | 'LICENSED' | 'EXPERIMENTAL';
   file_size?: string;
@@ -40,13 +40,19 @@ interface Asset {
 
 const INITIAL_ASSETS: Asset[] = [
   { asset_id: "asset_3d_portal_loop_04", title: "3D Spatial Portal Infinite Loop v4", pillar: "VIDEO_VISUAL", uri: "/assets/media/3d_portal_loop_04.mp4", duration_sec: 12.5, sonic_meta: { tuning: "432Hz" }, tags: ["spatial", "portal", "cyber", "3d"], rights_status: "SOVEREIGN_OWNED", file_size: "142 MB" },
-  { asset_id: "asset_dubai_brother_stem_drums", title: "Dubai Brother Stem - Percussive Drum Kit", pillar: "AUDIO", uri: "/assets/audio/dubai_brother_drums.wav", duration_sec: 45.0, sonic_meta: { bpm: 128, key: "D minor", stem_type: "drums" }, tags: ["dubai_brother", "drums", "percussion", "club"], rights_status: "SOVEREIGN_OWNED", file_size: "38 MB" },
-  { asset_id: "asset_liquid_scales_master", title: "Liquid Scales Harmonic Master Stem", pillar: "AUDIO", uri: "/assets/audio/liquid_scales.wav", duration_sec: 60.0, sonic_meta: { bpm: 110, key: "F major", stem_type: "full" }, tags: ["liquid_scales", "ambient", "harmonic", "soundscape"], rights_status: "SOVEREIGN_OWNED", file_size: "52 MB" },
-  { asset_id: "asset_gtr9_hypercar_chase", title: "Grand Theft Repo 9 - Cyber Hypercar Chase", pillar: "VIDEO_VISUAL", uri: "/assets/media/gtr9_chase.mp4", duration_sec: 30.0, sonic_meta: {}, tags: ["grand_theft_repo_9", "hypercar", "action", "neon"], rights_status: "LICENSED", file_size: "210 MB" },
-  { asset_id: "asset_future_art_cyber_landscape", title: "Future Art Bioluminescent Cyber Landscape", pillar: "VIDEO_VISUAL", uri: "/assets/media/cyber_landscape.mp4", duration_sec: 20.0, sonic_meta: {}, tags: ["future_art", "landscape", "bioluminescent", "cyan"], rights_status: "SOVEREIGN_OWNED", file_size: "95 MB" },
-  { asset_id: "asset_ai_prompt_schema_core", title: "AGY Versioned Prompt YAML Schema v1", pillar: "TECH_FRAMEWORK", uri: "/schemas/prompts/v1/core.yaml", duration_sec: null, sonic_meta: {}, tags: ["schema", "yaml", "agy", "middleware"], rights_status: "SOVEREIGN_OWNED", file_size: "12 KB" },
-  { asset_id: "asset_spatial_xr_ui_overlay", title: "Spatial XR Holographic HUD Mesh", pillar: "ARCHITECTURE_IP", uri: "/assets/models/hud_mesh.gltf", duration_sec: null, sonic_meta: {}, tags: ["xr", "spatial", "hud", "architecture"], rights_status: "SOVEREIGN_OWNED", file_size: "18 MB" },
-  { asset_id: "asset_dubai_brother_synth_lead", title: "Dubai Brother Lead Synthesizer Stem", pillar: "AUDIO", uri: "/assets/audio/dubai_brother_synth.wav", duration_sec: 45.0, sonic_meta: { bpm: 128, key: "D minor", stem_type: "lead" }, tags: ["dubai_brother", "synth", "lead"], rights_status: "SOVEREIGN_OWNED", file_size: "41 MB" },
+  { asset_id: "dubai_brother_song", title: "Dubai Brother Song - Full Master Stem", pillar: "AUDIO", uri: "/assets/audio/dubai_brother_song.wav", duration_sec: 45.0, sonic_meta: { bpm: 128, key: "D_minor", stem_type: "full" }, tags: ["audio", "dubai_brother", "stem", "music_production"], rights_status: "SOVEREIGN_OWNED", file_size: "42 MB" },
+  { asset_id: "liquid_scales", title: "Liquid Scales Ambient Harmonic Master", pillar: "AUDIO", uri: "/assets/audio/liquid_scales.wav", duration_sec: 60.0, sonic_meta: { bpm: 72, key: "A_major", stem_type: "ambient" }, tags: ["audio", "liquid_scales", "ambient", "432hz"], rights_status: "SOVEREIGN_OWNED", file_size: "52 MB" },
+  { asset_id: "into_motion_anthem", title: "Into Motion Anthem (Reggae Hiphop Vibe)", pillar: "AUDIO", uri: "/assets/audio/into_motion_anthem.wav", duration_sec: 180.0, sonic_meta: { bpm: 90, key: "G_minor", stem_type: "vocal_mix" }, tags: ["audio", "anthem", "reggae_hiphop", "vibe"], rights_status: "SOVEREIGN_OWNED", file_size: "28 MB" },
+  { asset_id: "blue_lotus", title: "Blue Lotus Spatial Dub Master", pillar: "AUDIO", uri: "/assets/audio/blue_lotus.wav", duration_sec: 210.0, sonic_meta: { bpm: 80, key: "E_minor", stem_type: "spatial_dub" }, tags: ["audio", "blue_lotus", "spatial", "dub"], rights_status: "SOVEREIGN_OWNED", file_size: "34 MB" },
+  { asset_id: "python_ffmpeg_generator", title: "Python FFmpeg Generator & Filtergraph Pipeline", pillar: "TECH_FRAMEWORK", uri: "/src/pipelines/ffmpeg_generator.py", duration_sec: null, sonic_meta: null, tags: ["code", "python", "ffmpeg", "automation", "pipeline"], rights_status: "SOVEREIGN_OWNED", file_size: "24 KB" },
+  { asset_id: "spatial_portal_3d", title: "Spatial Portal 3D XR Environment", pillar: "VIDEO_VISUAL", uri: "/assets/media/spatial_portal_3d.mp4", duration_sec: 30.0, sonic_meta: null, tags: ["spatial", "3d", "xr", "portal", "webgl"], rights_status: "SOVEREIGN_OWNED", file_size: "180 MB" },
+  { asset_id: "timeliverse_christmas_cards", title: "Timeliverse Seasonal Animation Cards", pillar: "VIDEO_VISUAL", uri: "/assets/media/timeliverse_cards.mp4", duration_sec: 15.0, sonic_meta: null, tags: ["video", "timeliverse", "seasonal", "animation"], rights_status: "SOVEREIGN_OWNED", file_size: "45 MB" },
+  { asset_id: "grand_theft_repo_9", title: "Grand Theft Repo 9 Interactive Narrative IP", pillar: "ARCHITECTURE_IP", uri: "/specs/gtr9_narrative_spec.json", duration_sec: null, sonic_meta: null, tags: ["ip", "worldbuilding", "gtr9", "interactive_narrative"], rights_status: "LICENSED", file_size: "1.2 MB" },
+  { asset_id: "sovereign_focus_module", title: "Sovereign Focus Module Dashboard", pillar: "ARCHITECTURE_IP", uri: "/src/components/SovereignFocus.tsx", duration_sec: null, sonic_meta: null, tags: ["architecture", "sovereign", "ui_module", "dashboard"], rights_status: "SOVEREIGN_OWNED", file_size: "64 KB" },
+  { asset_id: "digital_core_bio", title: "Digital Core Cyber Dragon Lore & Bio", pillar: "ARCHITECTURE_IP", uri: "/specs/digital_core_bio.md", duration_sec: null, sonic_meta: null, tags: ["lore", "bio", "cyber_dragon", "core"], rights_status: "SOVEREIGN_OWNED", file_size: "8 KB" },
+  { asset_id: "android_apk_build", title: "Android XR / Mobile APK Runtime Build", pillar: "TECH_FRAMEWORK", uri: "/builds/android/ame_runtime.apk", duration_sec: null, sonic_meta: null, tags: ["apk", "android", "mobile", "runtime"], rights_status: "SOVEREIGN_OWNED", file_size: "48 MB" },
+  { asset_id: "desktop_agy_prompts", title: "Desktop AGY Prompt Middleware & Schemas", pillar: "TECH_FRAMEWORK", uri: "/schemas/prompts/v1/core.yaml", duration_sec: null, sonic_meta: null, tags: ["agy", "prompts", "middleware", "version_control"], rights_status: "SOVEREIGN_OWNED", file_size: "14 KB" },
+  { asset_id: "html_edl_dashboard", title: "HTML & WebSockets EDL Authoring Dashboard", pillar: "TECH_FRAMEWORK", uri: "/src/App.tsx", duration_sec: null, sonic_meta: null, tags: ["dashboard", "html", "edl", "timeline_editor"], rights_status: "SOVEREIGN_OWNED", file_size: "110 KB" },
 ];
 
 // In-memory active jobs state
